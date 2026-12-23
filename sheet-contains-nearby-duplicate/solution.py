@@ -1,9 +1,9 @@
 def contains_nearby_duplicate(nums,k):
-    window = set()
-    for i,x in enumerate(nums):
-        if x in window:
+    windows = set()
+    for i,n in enumerate(nums):
+        if n in windows:
             return True
-        window.add(x)
-        if i >= k :
-            window.discard(nums[i-k])
+        windows.add(n)
+        if i >= k:
+            windows.discard(nums[i - k])
     return False
